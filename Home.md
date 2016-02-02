@@ -1,5 +1,10 @@
 Welcome to the FERMI wiki!
 
+import os
+
+path = 'mypath/path' 
+files = os.listdir(path)
+
 In order of edits:
 
 outputCoverage.pyc
