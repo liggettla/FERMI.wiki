@@ -1,8 +1,4 @@
 
-<!DOCTYPE html>
-<html lang="en" dir="ltr" class="client-nojs">
-<head>
-<title>Vt - Genome Analysis Wiki</title>
 <meta charset="UTF-8" />
 <meta name="generator" content="MediaWiki 1.21.1" />
 <link rel="shortcut icon" href="/favicon.ico" />
@@ -12,7 +8,7 @@
 <link rel="stylesheet" href="http://genome.sph.umich.edu/w/load.php?debug=false&amp;lang=en&amp;modules=ext.rtlcite%7Cmediawiki.legacy.commonPrint%2Cshared%7Cskins.monobook&amp;only=styles&amp;skin=monobook&amp;*" />
 <link rel="stylesheet" href="/w/extensions/CalendarList/css/style.css" />
 <!--[if IE 6]><link rel="stylesheet" href="/w/skins/monobook/IE60Fixes.css?303" media="screen" /><![endif]-->
-<!--[if IE 7]><link rel="stylesheet" href="/w/skins/monobook/IE70Fixes.css?303" media="screen" /><![endif]--><meta name="ResourceLoaderDynamicStyles" content="" />
+<meta name="ResourceLoaderDynamicStyles" content="" />
 <link rel="stylesheet" href="http://genome.sph.umich.edu/w/load.php?debug=false&amp;lang=en&amp;modules=site&amp;only=styles&amp;skin=monobook&amp;*" />
 <style>a:lang(ar),a:lang(ckb),a:lang(fa),a:lang(kk-arab),a:lang(mzn),a:lang(ps),a:lang(ur){text-decoration:none}
 /* cache key: wiki_db:resourceloader:filter:minify-css:7:e4ea1691ffa03a9c3527bb1cb47f1b19 */</style>
