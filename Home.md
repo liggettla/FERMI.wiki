@@ -100,84 +100,110 @@ fermi -i /inputDirectory -o .outputDirectory -b 'freebayes' -y '/referenceGenome
 <pre>
   --largefiles, -l      Outputs all generated fastq files generated during
                         analysis.
+</pre>
 <pre>
   --avoidalign, -a      Only runs through initial analysis of input fastq
                         files, and does not align to reference or call
                         variants.
+</pre>
 <pre>
   --outdir OUTDIR, -o OUTDIR
                         Specifies output directory where all analysis files
-                        will be written
+                        will be written.
+</pre>
 <pre>
   --indir INDIR, -i INDIR
                         Specifies the input directory that contains the fastq
                         files to be analyzed.
+</pre>
 <pre>
   --single, -s          Only process a single set of paired end reads.
+</pre>
 <pre>
   --prevdict PREVDICT, -p PREVDICT
                         Specify a previously output pickle file containing
                         collapsed fastq data as an input instead of raw fastq
                         files.
+</pre>
 <pre>
   --umimismatch UMIMISMATCH, -u UMIMISMATCH
                         Specify the number of mismatches allowed in a UMI pair
-                        to still consider as the same UMI
+                        to still consider as the same UMI.
+</pre>
 <pre>
   --varthresh VARTHRESH, -v VARTHRESH
                         Specify the percentage of reads that must contain a
                         particular base for that base to be used in the final
-                        consensus read
+                        consensus read.
+</pre>
 <pre>
   --readsupport READSUPPORT, -r READSUPPORT
                         Specifies the number of reads that must have a given
                         UMI sequence in order to be binned as a true capture
                         event, and not be thrown out.
+</pre>
 <pre>
   --clustersubmit, -c   Submit run to cluster computing rather than running
-                        locally
+                        locally.
+</pre>
 <pre>
   --filterao FILTERAO, -f FILTERAO
                         Specifies the AO cuttoff for reported variants, where
                         -f 5 would eliminate all variants that are seen 5
                         times or less. Default == 5.
+</pre>
 <pre>
   --dpfilter DPFILTER, -d DPFILTER
                         Read depth elimination threshold. If specified as -d
                         500 only variants found in a locus read greater than
                         500 times will be reported. Default == 500.
+</pre>
 <pre>
   --freebayes FREEBAYES, -b FREEBAYES
                         Location of freebayes in the format of /dir/freebayes
+</pre>
 <pre>
   --errorrate, -e       Overall pcr amplification + sequencing error rates
-                        will be estimated and returned
+                        will be estimated and returned.
+</pre>
 <pre>
   --readLength READLENGTH, -q READLENGTH
                         Manually set the read length. If this is not set,
                         length will be automatically set as the number of
                         bases found between the two UMI sequences.
+</pre>
 <pre>
   --badBaseSubstitute, -x
                         This flag will trigger replacement of bad bases with N
                         instead of invalidating an entire capture.
+</pre>
+<pre>
   --reference REFERENCE, -y REFERENCE
                         Set the location of the human reference genome hg19.fa
                         and supporting files.
+</pre>
+<pre>
   --duplexcollapse, -w  This will run duplex collapsing instead of the
                         original collapsing that treats two complementary
                         strands as different captures.
+</pre>
+<pre>
   --minimaloutput, -z   This will suppress the output of most files, and only
                         include the final vcf files and some of the info
                         files.
+</pre>
+<pre>
   --getsamplesautomatically, -g
                         This will try and automatically grab and sort all
                         files in a specified input directory so they dont need
                         to be manually specified. Samples should fit the
                         pattern x1.fastq (r1) and x2.fastq (r2) where x can be
                         any string.
+</pre>
+<pre>
   --realvsmock, -j      This flag will trigger elimination of potential errors
                         found by duplex sequencing, if duplex collapsing is
                         flagged without this flag, mock duplex sequencing will
                         be performed in order to compare with the effects of
-                        eliminating potential errors
+                        eliminating potential errors.
+</pre>
