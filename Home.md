@@ -4,89 +4,180 @@
 <li class="toclevel-1 tocsection-1"><a href="#Introduction"><span class="tocnumber">1</span> <span class="toctext">Introduction</span></a></li>
 <li class="toclevel-1 tocsection-2"><a href="#Installation"><span class="tocnumber">2</span> <span class="toctext">Installation</span></a></li>
 <li class="toclevel-1 tocsection-3"><a href="#Updating"><span class="tocnumber">3</span> <span class="toctext">Updating</span></a></li>
-<li class="toclevel-1 tocsection-4"><a href="#General_Features_and_notes"><span class="tocnumber">4</span> <span class="toctext">General Features and notes</span></a>
+<li class="toclevel-1 tocsection-4"><a href="#Usage"><span class="tocnumber">4</span> <span class="toctext">Usage</span></a>
 <ul>
 <li class="toclevel-2 tocsection-5"><a href="#Common_options"><span class="tocnumber">4.1</span> <span class="toctext">Common options</span></a></li>
 <li class="toclevel-2 tocsection-6"><a href="#Uncompressed_BCF_streams"><span class="tocnumber">4.2</span> <span class="toctext">Uncompressed BCF streams</span></a></li>
 </ul>
 </td></tr></table>
 <h1> <span class="mw-headline" id="Introduction"> Introduction </span></h1>
-<p>vt is a variant tool set that discovers short variants from Next Generation Sequencing data.
+<p>
+FERMI is a set of tools to analyze unique molecular identifier (UMI) tagged, amplicon captured, genomic DNA sequence data. Tools are included both for rapid identification of variants within amplicon sequencing, and for further analysis of patterns and trends within the identified variant pool.
 </p>
 <h1> <span class="mw-headline" id="Installation"> Installation </span></h1>
-<p>The source files are housed in github.  <a rel="nofollow" class="external text" href="https://github.com/samtools/htslib">htslib</a> is 
-used and a copy of a developmental freeze is stored as part of the vt repository to 
-ensure compatibility.
-</p><p>To install, perform the following steps:
+<p>
+There are two ideal methods of installation, manually downloading the program or cloning the code from github. If you are unfamiliar with github, it is recommended that you manually download the zipped files and install according to the first method.
 </p>
-<pre> #this will create a directory named vt in the directory you cloned the repository
- 1. git clone <a rel="nofollow" class="external free" href="https://github.com/atks/vt.git">https://github.com/atks/vt.git</a>  <br>
- #change directory to vt
- 2. cd vt <br>
- #run make, note that compilers need to support the c++0x standard 
- 3. make <br>
- #you can test the build
- 4. make test
+<h3>
+Manual Download Method: Linux
+</h3>
+<pre>
+1. Download FERMI <a href="https://github.com/liggettla/FERMI/archive/master.zip">here</a>.
+2. unzip FERMI-master.zip
+3. cd FERMI-master/install
+4. chmod +x install
+5. ./install
+6. source activate fermi
+7. cd FERMI-master/main
+8. fermi
 </pre>
-<p>Building has been tested on Linux and Mac systems on gcc 4.8.1 and clang 3.4. <br>
-Some features of C++11 is used, thus there is a need for newer versions of gcc and clang.
+<p>
+Installation has been tested on Linux, but should also work on macOS.
 </p>
+<h3>
+Manual Download Method: Windows
+</h3>
+<p>
+This is untested. Time permitting I will try and port everything to Windows.
+</p>
+<h3>
+Cloning From GitHub: Linux
+</h3>
+<pre>
+1. git clone https://github.com/liggettla/FERMI
+2. cd FERMI/install
+3. cd FERMI-master/install
+4. chmod +x install
+5. ./install
+6. source activate fermi
+7. cd FERMI-master/main
+8. fermi
+</pre>
 <h1> <span class="mw-headline" id="Updating"> Updating </span></h1>
-<p>vt is currently under heavy development, you will probably need to update often.
+<p>
+FERMI will continue to be updated. To update if using the Manual Install Method, simply redo all the installation steps.
 </p>
-<pre> #remove all object files
- #you need to do this as source files as the static libraries might have changed and need to be removed.
- 1. make clean <br>
- #update source files
- 2. git pull <br>
- #compile and link, the -j option tells Makefile to run up to 40 independent commands in parallel
- 3. make -j 40
+<h3>
+Updating If Installed From GitHub
+</h3>
+<pre>
+1. cd FERMI
+2. git pull
 </pre>
-<h1> <span class="mw-headline" id="General_Features_and_notes"> General Features and notes </span></h1>
+<p>
+This should typically be enough to update FERMI, but occasionally I may add a new dependency through Anaconda. If errors are encountered simply reinstall in the same way originally installed.
+</p>
+<h1> <span class="mw-headline" id="Usage"> Usage </span></h1>
+<p>
+Most of this information can be accessed by running: <pre>./fermi -h</pre>
+</p>
+<p>
+FERMI must be run with a few required input flags. Below is an example of the minimum required input.
+<pre>
+fermi -i /inputDirectory -o .outputDirectory -b 'freebayes' -y '/referenceGenome.fa'
+</pre>
+<br>
+1. The input directory should contain unzipped paired end fastq files.
+</br>
+<br>
+2. The output directory can be any directory that can be written to with your given permissions.
+</br>
+<br>
+3. The -b flag specifies the command to be used to run the variant caller freebayes. If you don't have a different freebayes or other aligner you would like to use 'freebayes' will use the one installed automatically during the install process.
+</br>
+<br>
+4. No reference genome is included with this pipeline by default. All testing was done with hg19 downloaded from the <a href="http://hgdownload.cse.ucsc.edu/downloads.html#human">UCSC Genome Browser</a>, but other reference genomes should work just fine.
+</br>
+</p>
 <h2> <span class="mw-headline" id="Common_options"> Common options </span></h2>
-<pre>   -i   multiple intervals in &lt;seq&gt;:&lt;start&gt;-&lt;end&gt; format delimited by commas.
+<pre>
+  -h, --help            show this help message and exit
 </pre>
-<pre>   -I   multiple intervals in &lt;seq&gt;:&lt;start&gt;-&lt;end&gt; format listed in a text file line by line.
+<pre>
+  --nfo NFO, -n NFO     Info writeup about a particular run that will be
+                        output in the run directory.
 </pre>
-<pre>   -o   defines the out file which and has the STDOUT set as the default.
-        vt recognizes the appropriate output by file extension.
-        &lt;name&gt;.vcf     - uncompressed VCF
-        &lt;name&gt;.vcf.gz  - compressed VCF
-        &lt;name&gt;.bcf     - BCF
-        You may modify the STDOUT to output the binary version of the format.  Uncompressed
-        VCF and BCF streams are indicated by - and + respectively.  
-</pre>
-<pre>   -f  filter expression
-</pre>
-<pre>   -s  sequential region selection as opposed to random access of regions specified by the i option.
-       This is useful when you want to select many close-by regions, while the -i option works,
-       it is less efficient and also selects a variant multiple times if it overlaps 2 regions.  This 
-       option iterates through the variants in the file sequentially and checks for overlap with the 
-       bed file given.
-</pre>
-
-	<h2>Navigation menu</h2>
-	<div id="p-cactions" class="portlet" role="navigation">
-		<h3>Navigation</h3>
-		<div class='pBody'>
-			<ul>
-				<li id="n-mainpage-description"><a href="/wiki/Main_Page" title="Visit the main page [z]" accesskey="z">Main page</a></li>
-				<li id="n-portal"><a href="/wiki/Genome_Analysis_Wiki:Community_portal" title="About the project, what you can do, where to find things">Community portal</a></li>
-				<li id="n-currentevents"><a href="/wiki/Genome_Analysis_Wiki:Current_events" title="Find background information on current events">Current events</a></li>
-				<li id="n-recentchanges"><a href="/wiki/Special:RecentChanges" title="A list of recent changes in the wiki [r]" accesskey="r">Recent changes</a></li>
-				<li id="n-randompage"><a href="/wiki/Special:Random" title="Load a random page [x]" accesskey="x">Random page</a></li>
-				<li id="n-help"><a href="/wiki/Help:Contents" title="The place to find out">Help</a></li>
-			</ul>
-		</div>
-	</div>
-
-</div>
-<script>if(window.mw){
-mw.loader.state({"site":"loading","user":"missing","user.groups":"ready"});
-}</script>
-<script>if(window.mw){
-mw.loader.load(["mediawiki.action.view.postEdit","mediawiki.user","mediawiki.page.ready","mediawiki.searchSuggest","mediawiki.hidpi"], null, true);
-}</script>
-<script src="/w/extensions/CalendarList/js/behavior.js?303"></script>
-<script src="/w/extensions/CalendarList/js/jquery.cookie.js?303"></script>
-<script src="http://genome.sph.umich.edu/w/load.php?debug=false&amp;lang=en&amp;modules=site&amp;only=scripts&amp;skin=monobook&amp;*"></script>
+<pre>
+  --largefiles, -l      Outputs all generated fastq files generated during
+                        analysis.
+<pre>
+  --avoidalign, -a      Only runs through initial analysis of input fastq
+                        files, and does not align to reference or call
+                        variants.
+<pre>
+  --outdir OUTDIR, -o OUTDIR
+                        Specifies output directory where all analysis files
+                        will be written
+<pre>
+  --indir INDIR, -i INDIR
+                        Specifies the input directory that contains the fastq
+                        files to be analyzed.
+<pre>
+  --single, -s          Only process a single set of paired end reads.
+<pre>
+  --prevdict PREVDICT, -p PREVDICT
+                        Specify a previously output pickle file containing
+                        collapsed fastq data as an input instead of raw fastq
+                        files.
+<pre>
+  --umimismatch UMIMISMATCH, -u UMIMISMATCH
+                        Specify the number of mismatches allowed in a UMI pair
+                        to still consider as the same UMI
+<pre>
+  --varthresh VARTHRESH, -v VARTHRESH
+                        Specify the percentage of reads that must contain a
+                        particular base for that base to be used in the final
+                        consensus read
+<pre>
+  --readsupport READSUPPORT, -r READSUPPORT
+                        Specifies the number of reads that must have a given
+                        UMI sequence in order to be binned as a true capture
+                        event, and not be thrown out.
+<pre>
+  --clustersubmit, -c   Submit run to cluster computing rather than running
+                        locally
+<pre>
+  --filterao FILTERAO, -f FILTERAO
+                        Specifies the AO cuttoff for reported variants, where
+                        -f 5 would eliminate all variants that are seen 5
+                        times or less. Default == 5.
+<pre>
+  --dpfilter DPFILTER, -d DPFILTER
+                        Read depth elimination threshold. If specified as -d
+                        500 only variants found in a locus read greater than
+                        500 times will be reported. Default == 500.
+<pre>
+  --freebayes FREEBAYES, -b FREEBAYES
+                        Location of freebayes in the format of /dir/freebayes
+<pre>
+  --errorrate, -e       Overall pcr amplification + sequencing error rates
+                        will be estimated and returned
+<pre>
+  --readLength READLENGTH, -q READLENGTH
+                        Manually set the read length. If this is not set,
+                        length will be automatically set as the number of
+                        bases found between the two UMI sequences.
+<pre>
+  --badBaseSubstitute, -x
+                        This flag will trigger replacement of bad bases with N
+                        instead of invalidating an entire capture.
+  --reference REFERENCE, -y REFERENCE
+                        Set the location of the human reference genome hg19.fa
+                        and supporting files.
+  --duplexcollapse, -w  This will run duplex collapsing instead of the
+                        original collapsing that treats two complementary
+                        strands as different captures.
+  --minimaloutput, -z   This will suppress the output of most files, and only
+                        include the final vcf files and some of the info
+                        files.
+  --getsamplesautomatically, -g
+                        This will try and automatically grab and sort all
+                        files in a specified input directory so they dont need
+                        to be manually specified. Samples should fit the
+                        pattern x1.fastq (r1) and x2.fastq (r2) where x can be
+                        any string.
+  --realvsmock, -j      This flag will trigger elimination of potential errors
+                        found by duplex sequencing, if duplex collapsing is
+                        flagged without this flag, mock duplex sequencing will
+                        be performed in order to compare with the effects of
+                        eliminating potential errors
