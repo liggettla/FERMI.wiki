@@ -11,7 +11,7 @@
 </td></tr></table>
 <h1> <span class="mw-headline" id="Introduction"> Introduction </span></h1>
 <p>
-FERMI is a set of tools to analyze unique molecular identifier (UMI) tagged, amplicon captured, genomic DNA sequence data. Tools are included both for rapid identification of variants within amplicon sequencing, and for further analysis of patterns and trends within the identified variant pool.
+FERMI is used to identify mutations at an extremely rare frequency. FERMI contains set of tools to analyze unique molecular identifier (UMI) tagged, amplicon captured, genomic DNA sequence data. Tools are included both for rapid identification of variants within amplicon sequencing, and for further analysis of patterns and trends within the identified variant pool.
 </p>
 <h1> <span class="mw-headline" id="Installation"> Installation </span></h1>
 <p>
