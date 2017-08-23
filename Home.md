@@ -7,7 +7,6 @@
 <li class="toclevel-1 tocsection-4"><a href="#Usage"><span class="tocnumber">4</span> <span class="toctext">Usage</span></a>
 <ul>
 <li class="toclevel-2 tocsection-5"><a href="#Common_options"><span class="tocnumber">4.1</span> <span class="toctext">Common options</span></a></li>
-<li class="toclevel-2 tocsection-6"><a href="#Uncompressed_BCF_streams"><span class="tocnumber">4.2</span> <span class="toctext">Uncompressed BCF streams</span></a></li>
 </ul>
 </td></tr></table>
 <h1> <span class="mw-headline" id="Introduction"> Introduction </span></h1>
