@@ -2,68 +2,16 @@
 <div id="mw-content-text" lang="en" dir="ltr" class="mw-content-ltr"><table id="toc" class="toc"><tr><td><div id="toctitle"><h2>Contents</h2></div>
 <ul>
 <li class="toclevel-1 tocsection-1"><a href="#Introduction"><span class="tocnumber">1</span> <span class="toctext">Introduction</span></a></li>
-<li class="toclevel-1 tocsection-2"><a href="#Installation"><span class="tocnumber">2</span> <span class="toctext">Installation</span></a></li>
-<li class="toclevel-1 tocsection-3"><a href="#Updating"><span class="tocnumber">3</span> <span class="toctext">Updating</span></a></li>
-<li class="toclevel-1 tocsection-4"><a href="#Usage"><span class="tocnumber">4</span> <span class="toctext">Usage</span></a>
+<li class="toclevel-1 tocsection-2"><a href="#Updating"><span class="tocnumber">2</span> <span class="toctext">Updating</span></a></li>
+<li class="toclevel-1 tocsection-3"><a href="#Usage"><span class="tocnumber">3</span> <span class="toctext">Usage</span></a>
 <ul>
-<li class="toclevel-2 tocsection-5"><a href="#Common_options"><span class="tocnumber">4.1</span> <span class="toctext">Common options</span></a></li>
+<li class="toclevel-2 tocsection-4"><a href="#Common_options"><span class="tocnumber">4.1</span> <span class="toctext">Common options</span></a></li>
 </ul>
 </td></tr></table>
 <h1> <span class="mw-headline" id="Introduction"> Introduction </span></h1>
 <p>
 FERMI is used to identify mutations at an extremely rare frequency. FERMI contains set of tools to analyze unique molecular identifier (UMI) tagged, amplicon captured, genomic DNA sequence data. Tools are included both for rapid identification of variants within amplicon sequencing, and for further analysis of patterns and trends within the identified variant pool.
 </p>
-<h1> <span class="mw-headline" id="Installation"> Installation </span></h1>
-<p>
-There are two ideal methods of installation, manually downloading the program or cloning the code from github. If you are unfamiliar with github, it is recommended that you manually download the zipped files and install according to the first method. However, if you already have Anaconda you can just import the conda environment file.
-</p>
-<h3>
-Anaconda Already Installed
-</h3>
-<pre>
-1. Download FERMI <a href="https://github.com/liggettla/FERMI/archive/master.zip">here</a>.
-2. unzip FERMI-master.zip
-3. cd FERMI-master/install
-4. conda env create -f fermi.yml
-5. source activate fermi
-6. cd FERMI-master/main
-7. fermi
-</pre>
-<h3>
-Manual Download Method: Linux
-</h3>
-<pre>
-1. Download FERMI <a href="https://github.com/liggettla/FERMI/archive/master.zip">here</a>.
-2. unzip FERMI-master.zip
-3. cd FERMI-master/install
-4. chmod +x install
-5. ./install
-6. source activate fermi
-7. cd FERMI-master/main
-8. fermi
-</pre>
-<p>
-Installation has been tested on Linux, but should also work on macOS.
-</p>
-<h3>
-Manual Download Method: Windows
-</h3>
-<p>
-This is untested. Time permitting I will try and port everything to Windows.
-</p>
-<h3>
-Cloning From GitHub: Linux
-</h3>
-<pre>
-1. git clone https://github.com/liggettla/FERMI
-2. cd FERMI/install
-3. cd FERMI-master/install
-4. chmod +x install
-5. ./install
-6. source activate fermi
-7. cd FERMI-master/main
-8. fermi
-</pre>
 <h1> <span class="mw-headline" id="Updating"> Updating </span></h1>
 <p>
 FERMI will continue to be updated. To update if using the Manual Install Method, simply redo all the installation steps.
