@@ -44,7 +44,8 @@ Download FERMI <a href="https://github.com/liggettla/FERMI/archive/master.zip">h
 4. ./install
 5. cd FERMI-master/main
 6. chmod +x fermi
-7. fermi
+7. source activate fermi
+8. fermi
 </pre>
 </p>
 <h1> <span class="mw-headline" id="MacOS"> MacOS Installation </span></h1>
