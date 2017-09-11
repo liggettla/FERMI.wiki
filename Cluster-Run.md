@@ -28,3 +28,12 @@ For Platform LSF, the following file should be created in the `/main` directory.
 
 python main.py
 </pre>
+<h3>
+Example Cluster Run Command
+</h3>
+<p>
+After creating necessary `clusterSubmit.sh` file, FERMI can be run on a computing cluster by including the `-c` flag as in the following example.
+</p>
+<pre>
+getInput -c -ex -wj -q 120 -u 1 -v 0.55 -r 5 -f 1 -i /inputDir -o /outputDir -b 'freebayes' -y '/dir/hg19.fa' -n 'Experimental writeup.'
+</pre>
