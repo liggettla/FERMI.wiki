@@ -15,8 +15,20 @@ FERMI is used to identify mutations at an extremely rare frequency. FERMI contai
 </p>
 <h1> <span class="mw-headline" id="Installation"> Installation </span></h1>
 <p>
-There are two ideal methods of installation, manually downloading the program or cloning the code from github. If you are unfamiliar with github, it is recommended that you manually download the zipped files and install according to the first method.
+There are two ideal methods of installation, manually downloading the program or cloning the code from github. If you are unfamiliar with github, it is recommended that you manually download the zipped files and install according to the first method. However, if you already have Anaconda you can just import the conda environment file.
 </p>
+<h3>
+Anaconda Already Installed
+</h3>
+<pre>
+1. Download FERMI <a href="https://github.com/liggettla/FERMI/archive/master.zip">here</a>.
+2. unzip FERMI-master.zip
+3. cd FERMI-master/install
+4. conda env create -f fermi.yml
+5. source activate fermi
+6. cd FERMI-master/main
+7. fermi
+</pre>
 <h3>
 Manual Download Method: Linux
 </h3>
