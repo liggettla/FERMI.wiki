@@ -9,7 +9,8 @@
 <h1> <span class="mw-headline" id="Introduction"> Introduction </span></h1>
 <p>
 The background observed in typical sample preparations made with FERMI is subtracted out from the data before making the final mutation calls. This subtraction process is explained here and the code is included in a script named `public_util.py` in the root directory.  
-**Note** A great deal of analysis has been performed as part of the associated manuscript. If somebody would like the code for some part of the analysis that I have not thought to include here please feel free to contact me or post an issue and I will try to include the relevant code.
+
+**Note:** A great deal of analysis has been performed as part of the associated manuscript. If somebody would like the code for some part of the analysis that I have not thought to include here please feel free to contact me or post an issue and I will try to include the relevant code.
 </p>
 
 <h1> <span class="mw-headline" id="Parameters"> Parameters </span></h1>
