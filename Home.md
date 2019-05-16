@@ -6,7 +6,6 @@
 <li class="toclevel-1 tocsection-3"><a href="#Usage"><span class="tocnumber">3</span> <span class="toctext">Usage</span></a>
 <ul>
 <li class="toclevel-2 tocsection-4"><a href="#Common_options"><span class="tocnumber">3.1</span> <span class="toctext">Common options</span></a></li>
-<li class="toclevel-2 tocsection-5"><a href="#Example_Run"><span class="tocnumber">3.1</span> <span class="toctext">Example Run</span></a></li>
 </ul>
 </td></tr></table>
 <h1> <span class="mw-headline" id="Introduction"> Introduction </span></h1>
@@ -166,9 +165,4 @@ fermi -i /inputDirectory -o .outputDirectory -b 'freebayes' -y '/referenceGenome
                         flagged without this flag, mock duplex sequencing will
                         be performed in order to compare with the effects of
                         eliminating potential errors.
-</pre>
-<h2> <span class="mw-headline" id="Example_Run"> Example Run </span></h2>
-This is an example illustrating how most samples have been processed with FERMI in the associated biorxiv [paper](https://www.biorxiv.org/content/10.1101/208066v6).
-<pre>
-  fermi -exzcwjg -q 120 -u 1 -v 0.75 -r 5 -f 1 -i /user_dir/fastq_files -o /user_dir/analysis -b 'freebayes' -y '/user_dir/refgenomes/hg19.fa' -n 'Notes can be included here that will be written to the analysis dir.'
 </pre>
